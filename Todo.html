@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de tareas</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="page-todo">
+   
+<div class="contenedor">
+    <h1> Mis tareas</h1>
+    <form id="formTarea" class="formulario">
+        <input type="text" id="tareaInput" placeholder="Ej: Estudiar JavaScript" required>
+        <button type="submit">Agregar</button>
+    </form>
+    <ul id="listaTareas" class="lista"></ul>
+    <div class="contador">Pendientes: <span id="pendientes">0</span></div>
+</div>
+
+<script src="Js/Todo.js"></script>
+</body>
+</html>

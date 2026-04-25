@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Filtrar productos</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <h1>Mis productos</h1>
+    <div class="filtros">
+        <select id="categoria">
+            <option value="todos">Todas las categorías</option>
+        </select>
+        <input type="range" id="precioMax" min="0" max="1000000" value="1000000">
+        <label>Precio máximo: $<span id="precioValor">1,000,000</span></label>
+        <label><input type="checkbox" id="soloStock"> Solo en stock</label>
+        <input type="text" id="buscar" placeholder="Buscar por nombre">
+    </div>
+    <div id="lista" class="productos"></div>
+
+    <script src="js/productos.js"></script>
+</body>
+</html>

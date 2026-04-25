@@ -1,0 +1,351 @@
+:root {
+    --color-bg:         #1a1a2e;
+    --color-surface:    #16213e;
+    --color-surface-2:  #0f3460;
+    --color-accent:     #f5a623;
+    --color-accent-2:   #e94560;
+    --color-text:       #ffffff;
+    --color-text-muted: #aaaaaa;
+    --color-border:     #2a2a4a;
+    --color-success:    #4caf50;
+    --color-error:      #e53935;
+    --color-error-bg:   #2c1010;
+    --color-error-border: #e53935;
+
+    --radius-sm:  6px;
+    --radius-md:  10px;
+    --radius-lg:  16px;
+
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+
+    --transition: 0.2s ease;
+
+    --font-main: 'Segoe UI', Arial, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--color-bg);
+    color: var(--color-text);
+    padding: 24px;
+    min-height: 100vh;
+}
+
+h1 {
+    color: var(--color-accent);
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+h2, h3 {
+    color: var(--color-accent);
+}
+
+input[type="text"],
+input[type="range"],
+select {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    font-size: 15px;
+    font-family: var(--font-main);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+}
+
+input[type="text"]:focus,
+select:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.2);
+}
+
+input[type="range"] {
+    padding: 4px 0;
+    cursor: pointer;
+    accent-color: var(--color-accent);
+}
+
+input[type="checkbox"] {
+    accent-color: var(--color-accent);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+label {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+button {
+    background: var(--color-accent);
+    color: #1a1a2e;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+    font-family: var(--font-main);
+}
+
+button:hover {
+    background: #e0941a;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.estado,
+#estado {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+    min-height: 20px;
+    transition: color var(--transition);
+}
+
+.estado--error,
+#estado.error {
+    color: var(--color-error);
+    background: var(--color-error-bg);
+    border: 1px solid var(--color-error-border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+}
+
+.estado--vacio {
+    text-align: center;
+    padding: 40px;
+    color: var(--color-text-muted);
+    font-size: 16px;
+}
+
+.estado--cargando {
+    animation: pulsar 1.2s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    background: var(--color-surface);
+    padding: 16px 20px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.filtros input[type="text"],
+.filtros select {
+    width: auto;
+}
+
+.productos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tarjeta {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    width: 200px;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.tarjeta h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: var(--color-accent);
+}
+
+.precio {
+    font-weight: bold;
+    font-size: 15px;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.stock {
+    color: var(--color-success);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sin-stock {
+    color: var(--color-error);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+#busqueda {
+    width: 300px;
+    margin-bottom: 16px;
+}
+
+#contenedor-DragonBall {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.personaje {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    width: 150px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.personaje:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.personaje img {
+    width: 150px;
+    height: 200px;
+    object-fit: contain;
+    background: transparent;
+    border-radius: var(--radius-sm);
+}
+
+.personaje h3 {
+    font-size: 14px;
+    margin: 8px 0 4px;
+    color: var(--color-accent);
+}
+
+.personaje p {
+    font-size: 12px;
+    margin: 2px 0;
+    color: var(--color-text-muted);
+}
+
+
+body.page-todo {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.contenedor {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+}
+
+.contenedor h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.formulario {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.formulario input {
+    flex: 1;
+}
+
+.formulario button {
+    flex-shrink: 0;
+}
+
+.lista {
+    list-style: none;
+    padding: 0;
+}
+
+.tarea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-surface-2);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-sm);
+    transition: background var(--transition), opacity var(--transition);
+}
+
+.tarea:hover {
+    background: #1a3a5c;
+}
+
+.tarea span {
+    flex: 1;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--color-text);
+    transition: color var(--transition);
+}
+
+.completada span {
+    text-decoration: line-through;
+    color: var(--color-text-muted);
+}
+
+.tarea button {
+    background: var(--color-error);
+    color: white;
+    padding: 5px 12px;
+    font-size: 12px;
+    border-radius: var(--radius-sm);
+    margin-left: 10px;
+}
+
+.tarea button:hover {
+    background: #c62828;
+    transform: none;
+}
+
+.contador {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-text-muted);
+}
+
+.contador span {
+    color: var(--color-accent);
+    font-size: 18px;
+}
